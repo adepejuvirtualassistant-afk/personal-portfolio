@@ -1,0 +1,254 @@
+:root {
+  --bg: #f8f6f2;
+  --surface: #ffffff;
+  --header-bg: #221f1c;
+  --text: #1f1c19;
+  --text-light: #f8f6f2;
+  --muted: #5c564f;
+  --accent: #a97c50;
+  --accent-hover: #8f653d;
+  --accent-text: #ffffff;
+  --border: #e5dfd5;
+  --error: #b91c1c;
+  --success: #15803d;
+  --radius: 12px;
+  --max-width: 1040px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+}
+
+.site-header {
+  background: var(--header-bg);
+  color: var(--text-light);
+  border-bottom: 1px solid #35302b;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 70px;
+  gap: 1rem;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: #d6d0c7;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  color: #e4bc8a;
+  font-weight: 600;
+}
+
+main {
+  padding-block: 3.5rem;
+}
+
+.hero,
+.page-head {
+  padding-block: 1.5rem 2.25rem;
+}
+
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin: 0 0 0.6rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+
+.lead {
+  color: var(--muted);
+  max-width: 62ch;
+  font-size: 1.08rem;
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.35rem;
+  border-radius: 8px;
+  font-weight: 600;
+  border: 1px solid var(--header-bg);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.btn.primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn.secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--header-bg);
+}
+
+.btn.secondary:hover {
+  background: var(--header-bg);
+  color: var(--text-light);
+}
+
+.about-grid,
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.35rem;
+  margin-top: 1.25rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.65rem;
+  box-shadow: 0 4px 16px rgba(34, 31, 28, 0.04);
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.skill-list {
+  padding-left: 1.2rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+.meta {
+  color: var(--accent) !important;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.form-card {
+  max-width: 620px;
+}
+
+.field {
+  margin-bottom: 1.15rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.72rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fbfaf8;
+  color: var(--text);
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  background: #ffffff;
+}
+
+.error-msg {
+  display: block;
+  min-height: 1.2rem;
+  color: var(--error);
+  margin-top: 0.3rem;
+}
+
+.status-msg {
+  margin-top: 1rem;
+  color: var(--success);
+  font-weight: 600;
+}
+
+.site-footer {
+  background: var(--header-bg);
+  color: #d6d0c7;
+  padding-block: 1.5rem;
+  font-size: 0.9rem;
+  margin-top: 3rem;
+}
+
+@media (max-width: 640px) {
+  .nav-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 0.9rem;
+  }
+}

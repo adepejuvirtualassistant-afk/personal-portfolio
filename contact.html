@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact Adepeju Badmus for executive virtual assistant and AI automation inquiries." />
+  <title>Contact | Adepeju Badmus</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="js/validation.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a class="brand" href="index.html">Adepeju Badmus</a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <p class="eyebrow">Get in Touch</p>
+      <h1>Contact</h1>
+      <p class="lead">
+        Interested in working together on executive support, operations tracking, or AI workflow
+        automation? Send a message below. All fields are validated in the browser.
+      </p>
+    </section>
+
+    <section class="card form-card">
+      <form id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+          <small class="error-msg" id="nameError" aria-live="polite"></small>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+          <small class="error-msg" id="emailError" aria-live="polite"></small>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+          <small class="error-msg" id="messageError" aria-live="polite"></small>
+        </div>
+
+        <button class="btn primary" type="submit">Send Message</button>
+        <p class="status-msg" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Adepeju Badmus. Executive Virtual Assistant &amp; AI Automation Specialist.</p>
+    </div>
+  </footer>
+</body>
+</html>
