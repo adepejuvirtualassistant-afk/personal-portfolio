@@ -33,7 +33,19 @@
     </section>
 
     <section class="card form-card">
-      <form id="contactForm" novalidate>
+      <form
+        id="contactForm"
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        novalidate
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="sr-only" hidden>
+          <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
+        </p>
+
         <div class="field">
           <label for="name">Full Name</label>
           <input id="name" name="name" type="text" autocomplete="name" required />

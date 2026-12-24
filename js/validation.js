@@ -12,13 +12,14 @@ if (form) {
 
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     nameError.textContent = "";
     emailError.textContent = "";
     messageError.textContent = "";
     formStatus.textContent = "";
+    formStatus.style.color = "";
 
     let isValid = true;
 
@@ -41,7 +42,32 @@ if (form) {
       return;
     }
 
-    formStatus.textContent = "Message validated locally. Connect a form backend to send live emails.";
-    form.reset();
+    const submitButton = form.querySelector('button[type="submit"]');
+    if (submitButton) submitButton.disabled = true;
+    formStatus.textContent = "Sending your message...";
+
+    const formData = new FormData(form);
+    const body = new URLSearchParams(formData).toString();
+
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body,
+      });
+
+      if (!response.ok) {
+        throw new Error("Submission failed");
+      }
+
+      formStatus.textContent = "Thank you! Your message has been sent.";
+      form.reset();
+    } catch (error) {
+      formStatus.style.color = "var(--error)";
+      formStatus.textContent =
+        "Could not send automatically right now. Please try again or email me directly.";
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
   });
 }
