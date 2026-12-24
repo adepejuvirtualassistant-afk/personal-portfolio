@@ -3,8 +3,7 @@
 A responsive multi-page portfolio built with semantic HTML, CSS Flexbox/Grid, and client-side JavaScript form validation for **Project 1** of the FreeAcademy.ai Full-Stack Developer Roadmap.
 
 ## Live Demo
-- Deployed URL: *(Add your live Netlify link here after deploying)*
-
+- Deployed URL: https://adepeju-o-badmus.netlify.app/
 ## Pages
 - `index.html` — Home / introduction, about section, and core skills
 - `projects.html` — Showcase of AI automation, workflow, and executive support work
