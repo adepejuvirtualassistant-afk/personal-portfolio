@@ -185,12 +185,13 @@ h1 {
 .project-shot {
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 8px;
   border: 1px solid var(--border);
   margin-bottom: 1rem;
   background: var(--bg);
 }
+
 
 .card h2 {
   margin-top: 0;
